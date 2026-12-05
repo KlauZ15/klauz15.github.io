@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overlord Heatran — Guía del kit | KlauZ15</title>
+<link rel="icon" href="../../favicon.png">
+<style>
+  :root{
+    --bg:#08060d; --panel:#130f1c; --panel2:#1b1526; --line:#2b2238;
+    --txt:#efeaf7; --soft:#cfc7dd; --muted:#9188a5;
+    --gold:#d9ae55; --purple:#9d6dff; --fire:#ff6b3a; --ember:#ff9a4a;
+    --steel:#a9b8cc; --earth:#cf9a62; --green:#72d6a0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font-family:"Segoe UI",system-ui,sans-serif;line-height:1.5;
+       background-image:radial-gradient(ellipse at 85% -10%,#4a1a0c 0%,transparent 45%),
+                        radial-gradient(ellipse at 0% 0%,#2a1447 0%,transparent 50%)}
+  .wrap{max-width:1040px;margin:0 auto;padding:18px}
+
+  /* HERO */
+  .hero{position:relative;display:grid;grid-template-columns:1.2fr 1fr;gap:10px;align-items:center;
+        background:linear-gradient(135deg,#17101f 0%,#1f0f12 100%);border:1px solid var(--line);
+        border-radius:22px;padding:26px 28px;overflow:hidden}
+  .hero::after{content:"";position:absolute;inset:auto -40px -60px auto;width:320px;height:320px;
+        background:radial-gradient(circle,#ff6b3a33,transparent 65%);pointer-events:none}
+  .hero .top{display:flex;align-items:center;gap:14px;margin-bottom:16px;flex-wrap:wrap}
+  .hero .top .lr{height:76px;filter:drop-shadow(0 0 14px #d9ae5544)}
+  .firma{position:absolute;top:16px;right:18px;z-index:2;display:flex;align-items:center;gap:10px;
+         background:#0d0a14b3;border:1px solid #9d6dff55;border-radius:999px;padding:5px 14px 5px 5px;
+         box-shadow:0 0 18px #9d6dff33;backdrop-filter:blur(6px)}
+  .firma img{width:52px;height:52px;border-radius:50%}
+  .firma small{display:block;font-size:10.5px;color:var(--muted);letter-spacing:.5px;line-height:1.1}
+  .firma b{font-size:16px;color:var(--txt);letter-spacing:.3px}
+  footer img{width:56px;height:56px;border-radius:50%;display:block;margin:0 auto 6px;box-shadow:0 0 16px #9d6dff44}
+  @media(max-width:760px){.firma{top:12px;right:12px}.firma img{width:42px;height:42px}.hero .top .lr{height:62px}}
+  .tag{font-size:11px;font-weight:700;letter-spacing:1.5px;color:var(--gold);text-transform:uppercase}
+  h1{font-size:40px;line-height:1.05;letter-spacing:-.5px}
+  h1 span{background:linear-gradient(90deg,var(--ember),var(--fire));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .rol{color:var(--soft);font-size:16px;margin:10px 0 16px;max-width:460px}
+  .chips{display:flex;gap:6px;flex-wrap:wrap}
+  .chip{font-size:11.5px;font-weight:700;padding:3px 10px;border-radius:999px;letter-spacing:.3px}
+  .c-fogo{background:#ff6b3a1f;color:var(--fire);border:1px solid #ff6b3a66}
+  .c-metal{background:#a9b8cc1f;color:var(--steel);border:1px solid #a9b8cc66}
+  .c-terra{background:#cf9a621f;color:var(--earth);border:1px solid #cf9a6266}
+  .c-pas{background:#9d6dff1f;color:var(--purple);border:1px solid #9d6dff66}
+  .c-gold{background:#d9ae551f;color:var(--gold);border:1px solid #d9ae5566}
+  .hero .foto{position:relative;text-align:center}
+  .hero .foto img{width:100%;max-width:400px;filter:drop-shadow(0 0 30px #ff6b3a55)}
+  .kpis{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+  .kpi{background:#0d0a14aa;border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+  .kpi b{display:block;font-size:20px;color:var(--gold)}
+  .kpi span{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.6px}
+  @media(max-width:760px){.hero{grid-template-columns:1fr;padding:20px}.hero .foto{order:-1}.hero .foto img{max-width:280px}h1{font-size:32px}}
+
+  /* NAV */
+  nav{position:sticky;top:0;z-index:5;display:flex;gap:6px;margin:16px 0;padding:8px;
+      background:#08060de6;backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:14px;overflow-x:auto}
+  nav button{flex:1;white-space:nowrap;background:none;color:var(--muted);border:0;border-radius:10px;
+             padding:10px 14px;font-size:14px;font-weight:600;cursor:pointer}
+  nav button:hover{color:var(--txt)}
+  nav button.on{background:linear-gradient(135deg,#5a2aae,#311566);color:#fff;box-shadow:0 0 14px #9d6dff44}
+  section{display:none;animation:in .25s ease}
+  section.on{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
+
+  .box{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:12px}
+  h2{font-size:20px;margin-bottom:4px}
+  .lead{color:var(--muted);font-size:14px;margin-bottom:16px}
+  .nota{font-size:12.5px;color:var(--muted);margin-top:12px}
+
+  /* RESUMEN */
+  .claves{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+  .clave{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .clave .ico{font-size:26px}
+  .clave h3{font-size:15px;margin:6px 0 4px}
+  .clave p{font-size:13.5px;color:var(--soft)}
+  .proscons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  @media(max-width:640px){.proscons{grid-template-columns:1fr}}
+  .proscons ul{list-style:none;font-size:14px;color:var(--soft)}
+  .proscons li{padding:7px 0;border-bottom:1px dashed var(--line)}
+  .proscons li:last-child{border:0}
+  .bien h3{color:var(--green)} .mal h3{color:var(--fire)}
+  .proscons h3{font-size:15px;margin-bottom:6px}
+
+  /* KIT */
+  .filtros{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .filtros input{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);color:var(--txt);
+                 border-radius:12px;padding:11px 14px;font-size:14px;outline:none}
+  .filtros input:focus{border-color:var(--purple)}
+  .filtros button{background:var(--panel);color:var(--muted);border:1px solid var(--line);border-radius:999px;
+                  padding:8px 14px;font-size:13px;cursor:pointer}
+  .filtros button.on{color:#fff;border-color:var(--gold);background:#d9ae551f}
+  .grupo{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);
+         margin:18px 0 10px;display:flex;align-items:center;gap:10px}
+  .grupo::after{content:"";flex:1;height:1px;background:var(--line)}
+  .grupo small{color:var(--muted);font-weight:400;letter-spacing:0;text-transform:none;font-size:12px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px}
+  .card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px;
+        border-left:4px solid var(--c,var(--purple));transition:transform .15s,border-color .15s}
+  .card:hover{transform:translateY(-2px)}
+  .card .cab{display:flex;gap:12px;align-items:center}
+  .card .cab img{width:58px;height:58px;border-radius:12px;border:1px solid #ffffff22;flex:none}
+  .card h3{font-size:17px;line-height:1.2}
+  .card .pt{font-size:12px;color:var(--muted)}
+  .card .simple{margin-top:12px;font-size:14.5px;color:var(--txt)}
+  .card .nums{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .card .nums span{font-size:12px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:3px 8px;color:var(--soft)}
+  .card .nums b{color:var(--gold)}
+  .card details{margin-top:12px;font-size:13px}
+  .card summary{cursor:pointer;color:var(--muted);user-select:none}
+  .card summary:hover{color:var(--purple)}
+  .card details p{margin-top:8px;color:var(--soft);font-style:italic;background:var(--panel2);border-radius:10px;padding:10px}
+  .card.estrella{background:linear-gradient(160deg,#2a130b 0%,var(--panel) 55%);border-color:#ff6b3a55}
+  .card .star{position:absolute;top:12px;right:12px;font-size:11px;font-weight:700;color:var(--fire)}
+  .vacio{color:var(--muted);padding:30px;text-align:center}
+
+  /* COMBO */
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;counter-reset:p}
+  @media(max-width:700px){.pasos{grid-template-columns:1fr}}
+  .paso{position:relative;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:16px 16px 16px 16px}
+  .paso::before{counter-increment:p;content:counter(p);position:absolute;top:-10px;left:14px;width:26px;height:26px;
+                border-radius:50%;background:var(--fire);color:#160904;font-weight:800;display:grid;place-items:center;font-size:14px}
+  .paso h3{font-size:15px;margin:8px 0 6px}
+  .paso p{font-size:13.5px;color:var(--soft)}
+  .paso .mini{display:flex;gap:6px;margin-top:10px}
+  .paso .mini img{width:34px;height:34px;border-radius:8px}
+
+  .sim{display:grid;grid-template-columns:1fr 1.2fr;gap:12px}
+  @media(max-width:760px){.sim{grid-template-columns:1fr}}
+  label{font-size:13px;color:var(--muted);display:block;margin:12px 0 6px}
+  input[type=number]{width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--txt);
+                     border-radius:10px;padding:10px 12px;font-size:16px;outline:none}
+  .pilas{display:flex;gap:8px}
+  .pilas button{flex:1;aspect-ratio:1;max-width:60px;border-radius:12px;border:1px solid var(--line);background:var(--panel2);
+                color:var(--muted);font-size:20px;cursor:pointer;transition:.15s}
+  .pilas button.on{background:radial-gradient(circle,#ff9a4a,#c23b12);border-color:var(--fire);box-shadow:0 0 14px #ff6b3a88;color:#fff}
+  .res{display:grid;gap:8px}
+  .r{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .r span{font-size:13.5px;color:var(--soft)}
+  .r b{font-size:20px;color:var(--gold);white-space:nowrap}
+  .r.boom{border-color:var(--fire);background:linear-gradient(90deg,#3a140a,var(--panel2))}
+  .r.boom b{color:var(--fire);text-shadow:0 0 12px #ff6b3a88}
+  .aviso{margin-top:10px;font-size:13px;padding:10px 12px;border-radius:10px;background:#ff6b3a14;border:1px solid #ff6b3a44;color:var(--soft)}
+
+  /* STATS */
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px 24px}
+  @media(max-width:640px){.stats{grid-template-columns:1fr}}
+  .stat{display:grid;grid-template-columns:64px 1fr 42px;align-items:center;gap:10px;font-size:14px}
+  .stat b{text-align:right}
+  .bar{height:12px;background:var(--panel2);border-radius:6px;overflow:hidden}
+  .bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#4b2496,var(--purple))}
+  .stat.top .bar i{background:linear-gradient(90deg,#c23b12,var(--ember))}
+  .stat.top b{color:var(--ember)}
+
+  footer{text-align:center;color:var(--muted);font-size:12.5px;margin:26px 0 6px}
+  footer b{color:var(--purple)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <div class="firma"><img src="img/logo_klauz15.png" alt="KlauZ15"><div><small>Guía de</small><b>KlauZ15</b></div></div>
+  <div>
+    <div class="top">
+      <img class="lr" src="img/logo_legends_revolution.png" alt="Legends Revolution">
+      <span class="tag">Guía del kit</span>
+    </div>
+    <div class="chips"><span class="chip c-fogo">FUEGO</span><span class="chip c-metal">METÁLICO</span><span class="chip c-gold">ATACANTE ESPECIAL</span></div>
+    <h1 style="margin-top:10px">Overlord <span>Heatran</span></h1>
+    <p class="rol">Llena al rival de <b>Quemaduras</b> y lo remata con un golpe que hace el <b>200% de su vida máxima</b>. Además es muy duro: no recibe críticos y nadie le puede bajar los atributos.</p>
+    <div class="kpis">
+      <div class="kpi"><b>217</b><span>ATQ.ES</span></div>
+      <div class="kpi"><b>200%</b><span>Remate</span></div>
+      <div class="kpi"><b>+1.20%</b><span>ATQ.ES al tenerlo</span></div>
+    </div>
+  </div>
+  <div class="foto"><img src="img/heatran.png" alt="Overlord Heatran"></div>
+</header>
+
+<nav>
+  <button class="on" data-tab="resumen">⚡ Resumen</button>
+  <button data-tab="kit">📜 Habilidades</button>
+  <button data-tab="combo">🔥 Combo y calculadora</button>
+  <button data-tab="stats">📊 Atributos</button>
+</nav>
+
+<!-- RESUMEN -->
+<section id="resumen" class="on">
+  <div class="box">
+    <h2>En 10 segundos</h2>
+    <p class="lead">Lo que tienes que saber de Overlord Heatran antes de usarlo.</p>
+    <div class="claves">
+      <div class="clave"><div class="ico">🔥</div><h3>Vive de las Quemaduras</h3><p>Casi todo su kit pone, aprovecha o multiplica las Quemaduras. Cada una quita el 6% de la vida máxima por ronda.</p></div>
+      <div class="clave"><div class="ico">💥</div><h3>Remate brutal</h3><p>Con 4 Quemaduras encima del rival, <b>Tempestad de Magma</b> hace daño igual al 200% de su vida máxima.</p></div>
+      <div class="clave"><div class="ico">🤝</div><h3>Potencia a su equipo</h3><p>Mientras está en campo, tus Pokémon de Fuego y Metálico también queman al rival con cada ataque.</p></div>
+      <div class="clave"><div class="ico">🛡️</div><h3>Difícil de tumbar</h3><p>+30% DEF y DEF.ES, inmune a críticos, inmune a bajadas de atributos y resiste el Fuego a la mitad.</p></div>
+    </div>
+  </div>
+  <div class="box proscons">
+    <div class="bien"><h3>✅ Lo mejor</h3><ul>
+      <li>Daño en porcentaje: sirve igual contra rivales con mucha vida.</li>
+      <li>Ataques de grupo (Giro de Fuego, Poder de la Tierra) para quemar a varios a la vez.</li>
+      <li>Nadie le baja el ATQ.ES: Cuerpo Sagrado e Inteligencia III lo protegen.</li>
+      <li>Aguanta mucho y tiene defensas extra contra habilidades Z.</li>
+    </ul></div>
+    <div class="mal"><h3>⚠️ A tener en cuenta</h3><ul>
+      <li>Necesita tiempo: el remate fuerte pide 4 Quemaduras acumuladas.</li>
+      <li>Su ATQ físico es bajo (116), pero todos sus ataques usan ATQ.ES, así que no le afecta.</li>
+      <li>Rinde más con aliados de Fuego o Metálico. Con otro equipo pierde parte de su aura.</li>
+    </ul></div>
+  </div>
+</section>
+
+<!-- KIT -->
+<section id="kit">
+  <div class="filtros">
+    <input id="buscar" placeholder="🔍 Buscar habilidad (español o portugués)…">
+    <button class="on" data-f="todos">Todas</button>
+    <button data-f="mov">Ataques</button>
+    <button data-f="esp">Especial</button>
+    <button data-f="pas">Pasivas</button>
+    <button data-f="har">Harmonia</button>
+  </div>
+  <div id="lista"></div>
+</section>
+
+<!-- COMBO -->
+<section id="combo">
+  <div class="box">
+    <h2>El combo de Heatran</h2>
+    <p class="lead">Su plan de juego en 3 pasos.</p>
+    <div class="pasos">
+      <div class="paso"><h3>Quemar</h3><p><b>Giro de Fuego</b> pone Quemaduras a todo el grupo enemigo, y el aura <b>Cuerpo Llameante</b> hace que tus aliados Fuego/Metálico quemen con cada golpe.</p>
+        <div class="mini"><img src="img/giro_fogo.png" alt=""><img src="img/corpo_flam_aura.png" alt=""></div></div>
+      <div class="paso"><h3>Acumular</h3><p>Las Quemaduras se acumulan hasta 5. Con cada una, el rival pierde más vida por ronda y Giro de Fuego pega más fuerte (+20% de poder por Quemadura).</p>
+        <div class="mini"><img src="img/giro_fogo.png" alt=""><img src="img/sussurro.png" alt=""></div></div>
+      <div class="paso"><h3>Rematar</h3><p>Con <b>4 Quemaduras</b>, <b>Tempestad de Magma</b> hace daño igual al 200% de la vida máxima del objetivo.</p>
+        <div class="mini"><img src="img/tempestade.png" alt=""></div></div>
+    </div>
+  </div>
+
+  <div class="sim">
+    <div class="box">
+      <h2>Calculadora</h2>
+      <p class="lead">Pon la vida del rival y cuántas Quemaduras tiene.</p>
+      <label>Vida máxima del rival</label>
+      <input type="number" id="vida" value="100000" min="1" step="1000">
+      <label>Quemaduras acumuladas: <b id="nTxt" style="color:var(--fire)">0</b> / 5</label>
+      <div class="pilas" id="pilas"></div>
+    </div>
+    <div class="box">
+      <h2>Resultado</h2>
+      <p class="lead" id="resTxt"></p>
+      <div class="res">
+        <div class="r" id="bTemp"><span>Tempestad de Magma · daño extra</span><b id="rTemp">—</b></div>
+        <div class="r"><span>Quemaduras · vida que pierde por ronda</span><b id="rQuema">0</b></div>
+        <div class="r"><span>Giro de Fuego · poder de la habilidad</span><b id="rGiro">45</b></div>
+        <div class="r"><span>ATQ y ATQ.ES que pierde el rival*</span><b id="rRed">0%</b></div>
+      </div>
+      <div class="aviso">* Estimación de KlauZ15: el juego no aclara si el −5% y el +20% de poder se suman con cada Quemadura. Aquí se calcula como si se sumaran.</div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section id="stats">
+  <div class="box">
+    <h2>Atributos base</h2>
+    <p class="lead">Su punto fuerte es el ATQ.ES. Las defensas y la velocidad están equilibradas.</p>
+    <div class="stats" id="barras"></div>
+    <p class="nota">Barras comparadas con su atributo más alto (ATQ.ES 217).</p>
+  </div>
+</section>
+
+<footer><a href="../../" style="display:inline-block;margin-bottom:14px;color:var(--purple);font-weight:700">← Volver a KlauZ15</a><br><img src="img/logo_klauz15.png" alt="KlauZ15">Guía hecha por <b>KlauZ15</b> · datos sacados de la Pokédex del juego (04/12/2026)</footer>
+</div>
+
+<script>
+/* s = explicación sencilla · n = números clave · pt = texto original del juego */
+const KIT = [
+  {g:"mov", img:"tempestade", es:"Tempestad de Magma", pn:"Tempestade de Magma", t:"fogo", star:true,
+   s:"Su golpe final. Si el rival está quemado, le quita un 20% extra de su vida máxima. Si tiene <b>4 Quemaduras</b>, hace daño igual al <b>200% de su vida máxima</b>.",
+   n:[["Poder","145"],["Alcance","Único"],["Remate","200% vida"]],
+   pt:"Causa dano de ATQ ES. Tipo-Fogo. Se o alvo estiver com debuff de Queimadura, então causará dano adicional ao alvo equivalente a 20% da sua Vida máxima. Se houver 4 debuffs de Queimaduras acumulados, então causará dano igual a 200% Vida máxima do alvo."},
+  {g:"mov", img:"giro_fogo", es:"Giro de Fuego", pn:"Giro de Fogo", t:"fogo", star:true,
+   s:"Quema a todo el grupo enemigo. Cada Quemadura quita el 6% de la vida máxima por ronda y se acumula hasta 5 veces. Cuantas más Quemaduras haya, más fuerte pega (+20% de poder por cada una).",
+   n:[["Poder","45"],["Alcance","Grupo"],["Quemadura","6% × 5 rondas"],["Crítico","Alto"]],
+   pt:"Causa dano de ATQ ES. Tipo-Fogo. O ataque irá infligir debuff de Queimadura no inimigo. A cada rodada, o inimigo irá perder 6% da Vida máxima por 5 rodadas. O debuff pode ser acumulado por 5 vezes. Cada debuff de Queimadura aumentará o Poder da Habilidade em 20%. O ataque possui alta taxa de Crítico."},
+  {g:"mov", img:"cabecada", es:"Cabezazo", pn:"Cabeçada", t:"metal",
+   s:"Ataque de control: causa <b>Sangrado</b> (6% de la vida máxima por ronda, se acumula hasta 5) y tiene un 50% de probabilidad de <b>aturdir</b> al rival una ronda.",
+   n:[["Poder","85"],["Alcance","Único"],["Aturdir","50%"],["Crítico","Alto"]],
+   pt:"Causa dano de ATQ ES. Tipo-Metálico e inflige um debuff de Sangramento no inimigo. O inimigo perderá 6% da sua Vida máxima por 5 rodadas. Este debuff pode ser acumulado por 5 vezes. O ataque possui 50% de chances de atordoar o inimigo por 1 rodada e possui alta taxa de Crítico."},
+  {g:"mov", img:"poder_terra", es:"Poder de la Tierra", pn:"Poder da Terra", t:"terra",
+   s:"Ataque de tipo Tierra a todo el grupo. Tiene un 45% de probabilidad de bajar la Fúria del rival un 30%, y mucha probabilidad de crítico.",
+   n:[["Poder","70"],["Alcance","Grupo"],["−Fúria","30% (45%)"],["Crítico","Alto"]],
+   pt:"Causa dano de ATQ ES. Tipo-Terra. O ataque possui 45% de chance de reduzir a Fúria do alvo em 30%. O ataque possui uma alta taxa de Crítico."},
+  {g:"esp", img:"corpo_flam_aura", es:"Cuerpo Llameante (aura)", pn:"Corpo Flamejante", t:"fogo", star:true,
+   s:"Su habilidad más importante. Mientras Heatran está en campo, <b>todos tus Pokémon de Fuego y Metálico queman al rival</b> cada vez que lo atacan. Cada Quemadura quita el 6% de vida por ronda y le baja ATQ y ATQ.ES un 5%. Además, sube su propio ATQ.ES un 5%.",
+   n:[["Quemadura","6% × 5 rondas"],["Acumula","hasta 5"],["Rival","−5% ATQ/ATQ.ES"],["Heatran","+5% ATQ.ES"]],
+   pt:"Durante a batalha, se Heatran estiver no campo de batalha, todos nossos Pokémon Tipo-Fogo, Tipo-Metálico infligirão um efeito adicional de Queimadura a cada vez que o inimigo receber um ataque. Os Pokémon que possuirem um efeito de Queimadura perderão 6% de suas Vidas máximas, e o ATQ e ATQ ES. serão reduzidos em 5%. A Queimadura dura por 5 rodadas e pode ser acumulado até 5 vezes. Durante a batalha, aumenta o próprio ATQ ES. em 5%."},
+  {g:"pas", img:"inteligencia", es:"Inteligencia III", pn:"Inteligência III",
+   s:"Sube su ATQ.ES un 16% y nadie se lo puede bajar.", n:[["ATQ.ES","+16%"]],
+   pt:"Aumenta ATQ. ES em 16%, e não é afetado por efeitos que reduzem ATQ. ES"},
+  {g:"pas", img:"sussurro", es:"Susurro Dracónico III", pn:"Sussurro Dracônico III",
+   s:"Cada ronda que pasa, su ATQ.ES sube un 8% más. Cuanto más dura el combate, más fuerte pega.", n:[["ATQ.ES","+8% por ronda"]],
+   pt:"Aumenta o ATQ.E em 8% no início de cada rodada."},
+  {g:"pas", img:"corpo_sagrado", es:"Cuerpo Sagrado", pn:"Corpo Sagrado",
+   s:"Nadie le puede bajar ATQ, ATQ.ES, DEF, DEF.ES ni VEL.", n:[["Inmune","bajadas de atributos"]],
+   pt:"Garante imunidade para ATQ, ATQ. ES, DEF, DEF. ES e VEL efeitos de redução"},
+  {g:"pas", img:"armadura_pesada", es:"Armadura Pesada", pn:"Armadura Pesada",
+   s:"Sube DEF y DEF.ES un 30% y los golpes críticos no le afectan.", n:[["DEF/DEF.ES","+30%"],["Críticos","inmune"]],
+   pt:"Aumenta DEF e DEF. ES em 30% e Garante imunidade para Crits"},
+  {g:"pas", img:"corpo_flam_def", es:"Cuerpo Llameante (defensa)", pn:"Corpo Flamejante",
+   s:"Recibe la mitad de daño de los ataques de Fuego y no se puede congelar.", n:[["Daño Fuego","−50%"],["Congelación","inmune"]],
+   pt:"Reduz Dano Tipo Fogo em 50% e Garante imunidade para Congelamento"},
+  {g:"pas", img:"boost_vel", es:"Impulso de Velocidad III", pn:"Boost de Velocidade III",
+   s:"Gana un 12% de velocidad al inicio de cada una de las 3 primeras rondas.", n:[["VEL","+12% por ronda"],["Dura","3 rondas"]],
+   pt:"Aumenta a Velocidade em 12% no início de cada rodada por 3 rodadas."},
+  {g:"har", img:"escudo_abs", es:"Escudo Absoluto S", pn:"Escudo Absoluto S",
+   s:"Cuando lanza su habilidad Z, se queda para siempre con un 12% menos de daño recibido y +12% de DEF y DEF.ES. Tiene un bono extra de +0.3% en ambos.",
+   n:[["Daño recibido","−12%"],["DEF/DEF.ES","+12%"],["Extra","+0.3%"]],
+   pt:"Ao lançar uma habilidade Z, obtém o efeito permanente de 12% de redução de dano, e aumento de DEF.F e DEF.ES em 12% quando a habilidade Z não é lançada. Aumenta redução de dano em 0.3% e DEF.F e DEF.ES em 0.3%"},
+  {g:"har", img:"sistema_imuno", es:"Sistema Inmunológico", pn:"Sistema imunológico",
+   s:"Después de lanzar su habilidad Z, recibe un 10% menos de daño de habilidades (no cuenta las habilidades Z).", n:[["Daño recibido","−10%"]],
+   pt:"Após lançar uma habilidade Z, o dano de habilidade recebido (exceto habilidade Z) diminui 10%"},
+  {g:"har", img:"autoprotecao", es:"Autoprotección", pn:"Autoproteção",
+   s:"Cuando le pegan con una habilidad Z, se pone un escudo del 10% de su PS máximo durante 1 ronda.", n:[["Escudo","10% PS"],["Dura","1 ronda"]],
+   pt:"Após receber uma habilidade Z, obtém um escudo equivalente a 10% do próprio PV Máx. por 1 rodada"}
+];
+const GRUPOS = {mov:["Ataques","sus 4 movimientos"], esp:["Habilidad especial","el corazón del kit"],
+                pas:["Pasivas","se activan solas"], har:["Harmonia","defensas contra habilidades Z"]};
+const TIPO = {fogo:["Fuego","c-fogo","#ff6b3a"], terra:["Tierra","c-terra","#cf9a62"], metal:["Metálico","c-metal","#a9b8cc"]};
+const COLOR = {mov:"#ff6b3a", esp:"#ff6b3a", pas:"#9d6dff", har:"#d9ae55"};
+let filtro = "todos";
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/<[^>]+>/g,"");
+
+function tarjeta(k){
+  const c = k.t ? TIPO[k.t][2] : COLOR[k.g];
+  return `<div class="card${k.star?" estrella":""}" style="--c:${c}">
+    ${k.star?'<span class="star">★ CLAVE</span>':""}
+    <div class="cab"><img src="img/${k.img}.png" alt="">
+      <div><h3>${k.es}</h3><div class="pt">${k.pn}${k.t?` · <span style="color:${c}">${TIPO[k.t][0]}</span>`:""}</div></div></div>
+    <p class="simple">${k.s}</p>
+    <div class="nums">${k.n.map(([a,b])=>`<span>${a}: <b>${b}</b></span>`).join("")}</div>
+    <details><summary>Ver texto original del juego</summary><p>${k.pt}</p></details>
+  </div>`;
+}
+function pintar(){
+  const q = norm(document.getElementById("buscar").value);
+  let html = "";
+  for (const g of Object.keys(GRUPOS)){
+    if (filtro!=="todos" && filtro!==g) continue;
+    const items = KIT.filter(k => k.g===g && (!q || norm(k.es+" "+k.pn+" "+k.s+" "+k.pt).includes(q)));
+    if (!items.length) continue;
+    html += `<div class="grupo">${GRUPOS[g][0]} <small>· ${GRUPOS[g][1]}</small></div><div class="grid">${items.map(tarjeta).join("")}</div>`;
+  }
+  document.getElementById("lista").innerHTML = html || `<div class="vacio">No hay ninguna habilidad con ese nombre.</div>`;
+}
+document.getElementById("buscar").addEventListener("input", pintar);
+document.querySelectorAll(".filtros button").forEach(b => b.onclick = () => {
+  document.querySelectorAll(".filtros button").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); filtro = b.dataset.f; pintar();
+});
+document.querySelectorAll("nav button").forEach(b => b.onclick = () => {
+  document.querySelectorAll("nav button, section").forEach(x => x.classList.remove("on"));
+  b.classList.add("on"); document.getElementById(b.dataset.tab).classList.add("on");
+});
+
+const STATS = [["ATQ.ES",217],["PS",184],["VEL",168],["DEF",166],["DEF.ES",166],["ATQ",116]];
+document.getElementById("barras").innerHTML = STATS.map(([n,v],i) =>
+  `<div class="stat${i===0?" top":""}"><span>${n}</span><div class="bar"><i style="width:${v/217*100}%"></i></div><b>${v}</b></div>`).join("");
+
+let n = 0;
+const pilas = document.getElementById("pilas");
+pilas.innerHTML = [0,1,2,3,4,5].map(i => `<button data-n="${i}" title="${i} Quemaduras">${i===0?"∅":"🔥"}</button>`).join("");
+pilas.querySelectorAll("button").forEach(b => b.onclick = () => { n = +b.dataset.n; simular(); });
+function simular(){
+  const vida = Math.max(0, +document.getElementById("vida").value || 0);
+  const f = x => Math.round(x).toLocaleString("es");
+  pilas.querySelectorAll("button").forEach(b => b.classList.toggle("on", +b.dataset.n>0 && +b.dataset.n<=n));
+  document.getElementById("nTxt").textContent = n;
+  document.getElementById("rQuema").textContent = f(vida*0.06*n);
+  document.getElementById("rGiro").textContent = Math.round(45*(1+0.2*n));
+  document.getElementById("rRed").textContent = n ? "−"+(5*n)+"%" : "0%";
+  document.getElementById("rTemp").textContent = n===0 ? "Sin extra" : n>=4 ? f(vida*2) : f(vida*0.2);
+  document.getElementById("bTemp").classList.toggle("boom", n>=4);
+  document.getElementById("resTxt").innerHTML = n===0 ? "Sin Quemaduras: Tempestad de Magma solo hace su daño normal."
+    : n>=4 ? "<b style='color:var(--fire)'>¡Listo para rematar!</b> Tempestad de Magma hace el 200% de la vida máxima del rival."
+    : `Faltan <b>${4-n}</b> Quemadura${4-n>1?"s":""} para el remate del 200%.`;
+}
+document.getElementById("vida").addEventListener("input", simular);
+pintar(); simular();
+</script>
+</body>
+</html>

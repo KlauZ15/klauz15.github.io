@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KlauZ15 — Directos de videojuegos y guías</title>
+<meta name="description" content="KlauZ15: directos de videojuegos, guías e infografías de Legends Revolution y más.">
+<meta property="og:title" content="KlauZ15 — Directos de videojuegos y guías">
+<meta property="og:description" content="Guías interactivas, infografías y directos de videojuegos.">
+<meta property="og:image" content="https://klauz15.github.io/img/logo_klauz15.png">
+<link rel="icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#07050c; --panel:#120d1b; --panel2:#1a1327; --line:#2b2140;
+    --txt:#efeaf7; --soft:#cbc2da; --muted:#8f86a3;
+    --gold:#d9ae55; --gold2:#f1cf86; --purple:#9d6dff; --violet:#6a35d6;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--txt);font:16px/1.6 Inter,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+
+  /* barra */
+  .barra{position:sticky;top:0;z-index:10;background:#07050cd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .barra .wrap{display:flex;align-items:center;gap:14px;height:64px}
+  .marca{display:flex;align-items:center;gap:10px;font-family:Cinzel,serif;font-weight:900;font-size:20px;letter-spacing:1px}
+  .marca img{width:38px;height:38px;border-radius:50%}
+  .marca span{color:var(--gold)}
+  .barra nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+  .barra nav a{padding:8px 12px;border-radius:10px;color:var(--soft);font-size:14px;font-weight:600}
+  .barra nav a:hover{background:var(--panel2);color:var(--txt)}
+
+  /* portada */
+  .hero{position:relative;padding:72px 0 64px;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-20% -10% auto -10%;height:140%;
+    background:radial-gradient(ellipse at 70% 40%,#5a22b855 0%,transparent 55%),
+               radial-gradient(ellipse at 20% 80%,#d9ae5518 0%,transparent 45%);pointer-events:none}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center}
+  .hero h1{font-family:Cinzel,serif;font-weight:900;font-size:clamp(46px,8vw,84px);line-height:1;letter-spacing:2px}
+  .hero h1 span{background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .hero p{font-size:18px;color:var(--soft);margin:18px 0 26px;max-width:480px}
+  .btns{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:700;font-size:15px;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.pri{background:linear-gradient(135deg,#7b3cf0,#4a1fa3);box-shadow:0 0 22px #9d6dff55}
+  .btn.sec{border:1px solid var(--gold);color:var(--gold2)}
+  .logo-hero{justify-self:center;position:relative}
+  .logo-hero img{width:min(340px,70vw);border-radius:50%;box-shadow:0 0 60px #9d6dff66,0 0 0 1px #d9ae5544;animation:flota 6s ease-in-out infinite}
+  @keyframes flota{50%{transform:translateY(-10px)}}
+  @media(prefers-reduced-motion:reduce){.logo-hero img{animation:none}}
+  @media(max-width:760px){.hero{padding:40px 0}.hero .wrap{grid-template-columns:1fr;text-align:center}.logo-hero{order:-1}.hero p{margin-inline:auto}.btns{justify-content:center}}
+
+  /* secciones */
+  section{padding:56px 0;border-top:1px solid var(--line)}
+  h2{font-family:Cinzel,serif;font-size:clamp(28px,4vw,38px);letter-spacing:1px;margin-bottom:6px}
+  .lead{color:var(--muted);margin-bottom:26px}
+
+  .guias{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px}
+  .guia{background:var(--panel);border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:transform .15s,border-color .15s}
+  a.guia:hover{transform:translateY(-4px);border-color:var(--purple)}
+  .guia .img{height:180px;display:grid;place-items:center;background:radial-gradient(circle at 50% 60%,#4a1a0c,#130b12 70%)}
+  .guia .img img{max-height:170px;max-width:90%}
+  .guia .txt{padding:16px 18px 18px}
+  .guia .juego{font-size:12px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px}
+  .guia h3{font-size:19px;margin:4px 0 6px}
+  .guia p{font-size:14px;color:var(--soft)}
+  .guia .ir{display:inline-block;margin-top:12px;font-weight:700;font-size:14px;color:var(--purple)}
+  .guia.prox{display:grid;place-items:center;text-align:center;padding:30px;border-style:dashed;color:var(--muted);min-height:300px}
+  .guia.prox b{display:block;font-size:34px;margin-bottom:6px;color:var(--line)}
+
+  .ref{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center;
+       background:linear-gradient(135deg,#1c1230,#120d1b);border:1px solid #d9ae5555;border-radius:20px;padding:28px}
+  .ref h2{color:var(--gold2)}
+  .ref p{color:var(--soft);max-width:560px}
+  @media(max-width:700px){.ref{grid-template-columns:1fr;text-align:center}}
+
+  footer{border-top:1px solid var(--line);padding:30px 0;text-align:center;color:var(--muted);font-size:14px}
+  footer img{width:48px;height:48px;border-radius:50%;margin-bottom:8px;box-shadow:0 0 16px #9d6dff44}
+  footer b{color:var(--purple)}
+</style>
+</head>
+<body>
+
+<header class="barra">
+  <div class="wrap">
+    <a class="marca" href="#"><img src="img/logo_klauz15.png" alt="">Klau<span>Z15</span></a>
+    <nav>
+      <a href="#guias">Guías</a>
+      <a href="#legends">Legends Revolution</a>
+      <a href="https://www.youtube.com/@KlauZ15" target="_blank" rel="noopener">YouTube</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Klau<span>Z15</span></h1>
+      <p>Directos de videojuegos, guías interactivas e infografías para que saques el máximo a tus Pokémon y personajes.</p>
+      <div class="btns">
+        <a class="btn pri" href="#guias">Ver guías</a>
+        <a class="btn sec" href="https://www.youtube.com/@KlauZ15" target="_blank" rel="noopener">▶ Canal de YouTube</a>
+      </div>
+    </div>
+    <div class="logo-hero"><img src="img/logo_klauz15.png" alt="Logo de KlauZ15"></div>
+  </div>
+</div>
+
+<section id="guias">
+  <div class="wrap">
+    <h2>Guías</h2>
+    <p class="lead">Kits completos con datos sacados del juego, explicados fácil y con calculadoras.</p>
+    <div class="guias">
+      <a class="guia" href="guias/overlord-heatran/">
+        <div class="img"><img src="img/guia_heatran.png" alt="Overlord Heatran"></div>
+        <div class="txt">
+          <div class="juego">Legends Revolution</div>
+          <h3>Overlord Heatran</h3>
+          <p>Kit completo, combo de Quemaduras y calculadora del remate del 200%.</p>
+          <span class="ir">Abrir guía →</span>
+        </div>
+      </a>
+      <div class="guia prox"><div><b>+</b>Próximamente más guías</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="legends">
+  <div class="wrap">
+    <div class="ref">
+      <div>
+        <h2>¿Juegas Legends Revolution?</h2>
+        <p>Si vas a empezar, regístrate con mi enlace de invitación. Así apoyas al canal.</p>
+      </div>
+      <a class="btn pri" href="https://legendsrevolution.com.br/r/KQV7MN" target="_blank" rel="noopener">Jugar con mi invitación</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="img/logo_klauz15.png" alt=""><br>
+  © <span id="anio"></span> <b>KlauZ15</b> · Guías hechas por KlauZ15
+</footer>
+
+<script>document.getElementById("anio").textContent = new Date().getFullYear();</script>
+</body>
+</html>
