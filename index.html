@@ -27,9 +27,10 @@
   /* barra */
   .barra{position:sticky;top:0;z-index:10;background:#07050cd9;backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
   .barra .wrap{display:flex;align-items:center;gap:14px;height:64px}
-  .marca{display:flex;align-items:center;gap:10px;font-family:Cinzel,serif;font-weight:900;font-size:20px;letter-spacing:1px}
-  .marca img{width:38px;height:38px;border-radius:50%}
-  .marca span{color:var(--gold)}
+  .marca{display:flex;align-items:center;gap:12px}
+  .marca img{width:42px;height:42px;border-radius:50%;box-shadow:0 0 12px #9d6dff66,0 0 0 1px #d9ae5555}
+  .marca .nom{font-family:Cinzel,serif;font-weight:900;font-size:22px;letter-spacing:1.5px;line-height:1;white-space:nowrap}
+  .marca .nom b{font-weight:900;background:linear-gradient(180deg,var(--gold2),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
   .barra nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
   .barra nav a{padding:8px 12px;border-radius:10px;color:var(--soft);font-size:14px;font-weight:600}
   .barra nav a:hover{background:var(--panel2);color:var(--txt)}
@@ -87,7 +88,7 @@
 
 <header class="barra">
   <div class="wrap">
-    <a class="marca" href="#"><img src="img/logo_klauz15.png" alt="">KlauZ<span>15</span></a>
+    <a class="marca" href="#"><img src="img/logo_klauz15.png" alt=""><span class="nom">KlauZ<b>15</b></span></a>
     <nav>
       <a href="#guias">Guías</a>
       <a href="#legends">Legends Revolution</a>
